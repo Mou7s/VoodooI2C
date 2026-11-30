@@ -283,6 +283,9 @@ VoodooGPIO* VoodooI2CDeviceNub::getGPIOController() {
 
 IOReturn VoodooI2CDeviceNub::getInterruptType(int source, int* interrupt_type) {
     if (has_gpio_interrupts) {
+        if (!gpio_controller)
+            return kIOReturnNoInterrupt;
+        gpio_controller->setInterruptTypeForPin(gpio_pin, gpio_irq);
         return gpio_controller->getInterruptType(gpio_pin, interrupt_type);
     } else {
         return acpi_device->getInterruptType(source, interrupt_type);
